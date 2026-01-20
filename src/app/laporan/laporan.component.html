@@ -1,0 +1,86 @@
+<div class="flex h-screen bg-gray-50 font-sans text-gray-800">
+
+    <app-sidebar 
+      [isOpen]="isSidebarOpen" 
+      [user]="user" 
+      (closeSidebar)="isSidebarOpen = false">
+    </app-sidebar>
+  
+    <main class="flex-1 flex flex-col h-screen overflow-hidden bg-white">
+      
+      <app-header 
+        [dateString]="todayDateStr" 
+        (toggleMenu)="toggleSidebar()">
+      </app-header>
+  
+      <div class="flex-1 overflow-y-auto p-4 lg:p-8 bg-gray-50/50">
+        
+        <div class="max-w-4xl mx-auto bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden">
+          
+          <div class="px-6 py-6 border-b border-gray-100">
+            <h2 class="text-lg font-bold text-gray-900 uppercase">FORMULIR LAPORAN HARIAN</h2>
+            <p class="text-sm text-gray-500 mt-1">Tanggal: {{ todayDateStr }}</p>
+          </div>
+  
+          <div class="p-6 lg:p-8 space-y-6">
+  
+            <div>
+              <label class="block text-sm font-semibold text-gray-700 mb-2">Nama Menu</label>
+              <input type="text" placeholder="Masukan Nama Menu" 
+                class="w-full rounded-lg border-gray-300 border px-4 py-3 text-sm focus:border-blue-500 focus:ring-blue-500 placeholder-gray-400 outline-none transition-all">
+            </div>
+  
+            <div>
+              <label class="block text-sm font-semibold text-gray-700 mb-2">Kondisi</label>
+              <div class="flex flex-col sm:flex-row gap-4 sm:gap-6 mt-2">
+                <label class="flex items-center gap-2 cursor-pointer">
+                  <input type="radio" name="kondisi" class="h-4 w-4 text-blue-600 focus:ring-blue-500 border-gray-300">
+                  <span class="text-sm text-gray-700">Layak Konsumsi</span>
+                </label>
+                <label class="flex items-center gap-2 cursor-pointer">
+                  <input type="radio" name="kondisi" class="h-4 w-4 text-blue-600 focus:ring-blue-500 border-gray-300">
+                  <span class="text-sm text-gray-700">Ada Catatan Minor</span>
+                </label>
+                <label class="flex items-center gap-2 cursor-pointer">
+                  <input type="radio" name="kondisi" class="h-4 w-4 text-red-600 focus:ring-red-500 border-gray-300">
+                  <span class="text-sm text-gray-700">Tidak Layak / Bahaya</span>
+                </label>
+              </div>
+            </div>
+  
+            <div>
+              <label class="block text-sm font-semibold text-gray-700 mb-2">Bukti Foto</label>
+              <div class="flex rounded-lg border border-gray-300 overflow-hidden">
+                <input type="text" placeholder="Upload Foto" readonly 
+                  class="flex-1 px-4 py-3 text-sm text-gray-500 bg-white outline-none cursor-pointer">
+                <label class="bg-gray-100 px-6 py-3 border-l border-gray-300 text-sm font-medium text-gray-700 hover:bg-gray-200 cursor-pointer transition-colors">
+                  Browse File
+                  <input type="file" class="hidden">
+                </label>
+              </div>
+            </div>
+  
+            <div>
+              <label class="block text-sm font-semibold text-gray-700 mb-2">Catatan</label>
+              <textarea rows="4" placeholder="Masukan Catatan" 
+                class="w-full rounded-lg border-gray-300 border px-4 py-3 text-sm focus:border-blue-500 focus:ring-blue-500 placeholder-gray-400 outline-none transition-all resize-none"></textarea>
+            </div>
+  
+            <div class="flex gap-4 pt-4">
+              <button (click)="onCancel()" 
+                class="flex-1 bg-[#FF8080] hover:bg-[#ff6666] text-white font-bold py-3 rounded-lg transition-colors shadow-sm">
+                Batal
+              </button>
+              
+              <button (click)="onSubmit()" 
+                class="flex-1 bg-[#95F295] hover:bg-[#7ce67c] text-[#2d5c2d] font-bold py-3 rounded-lg transition-colors shadow-sm">
+                Kirim
+              </button>
+            </div>
+  
+          </div>
+  
+        </div>
+      </div>
+    </main>
+  </div>

@@ -1,0 +1,48 @@
+<div class="flex h-screen w-full flex-col justify-center overflow-hidden bg-white px-6 lg:px-8">
+    <div class="sm:mx-auto sm:w-full sm:max-w-sm text-center">
+      <img class="mx-auto h-24 w-auto" src="logo .png" alt="Logo Tut Wuri Handayani">
+      
+      <h2 class="mt-6 text-2xl font-bold leading-9 tracking-tight text-gray-900">
+        Sistem Monitoring MBG
+      </h2>
+      <p class="mt-1 text-lg font-medium text-gray-700">
+        SDN 173 Neglasari Bandung
+      </p>
+    </div>
+  
+    <div class="mt-10 sm:mx-auto sm:w-full sm:max-w-sm">
+      <div class="bg-white px-6 py-8 shadow-lg rounded-xl border border-gray-200 sm:px-10">
+        
+        <form class="space-y-6" (submit)="onLogin()">
+          
+          <div>
+            <label for="username" class="block text-sm font-medium leading-6 text-gray-900">
+              NIP/Username
+            </label>
+            <div class="mt-2">
+              <input id="username" name="username" type="text" required 
+                class="block w-full rounded-md border-0 py-2.5 text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-blue-600 sm:text-sm sm:leading-6 pl-3">
+            </div>
+          </div>
+  
+          <div>
+            <label for="password" class="block text-sm font-medium leading-6 text-gray-900">
+              Kata Sandi
+            </label>
+            <div class="mt-2">
+              <input id="password" name="password" type="password" required 
+                class="block w-full rounded-md border-0 py-2.5 text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-blue-600 sm:text-sm sm:leading-6 pl-3">
+            </div>
+          </div>
+  
+          <div>
+            <button type="submit" 
+              class="flex w-full justify-center rounded-md bg-[#006C9E] px-3 py-2.5 text-sm font-semibold leading-6 text-white shadow-sm hover:bg-blue-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 transition-colors">
+              Masuk Aplikasi
+            </button>
+          </div>
+  
+        </form>
+      </div>
+    </div>
+  </div>
